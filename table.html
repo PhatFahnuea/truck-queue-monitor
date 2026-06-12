@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายการรถเข้า - CHEMEMAN</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="logo"><img src="img/logo.png" alt="CHEMEMAN"></div>
+        <div class="title">คิวรอ เข้ารับ-ส่งสินค้า บริษัท เคมีแมน จำกัด (มหาชน)</div>
+        <div class="dt" id="clock"></div>
+
+        <div class="speed-wrap" id="speed-wrap">
+            <button class="speed-btn" id="speed-btn" onclick="toggleSpeedMenu()">
+                <div class="hbg"><span></span><span></span><span></span></div>
+                <span id="speed-label">15 วิ</span>
+            </button>
+            <div class="speed-menu" id="speed-menu">
+                <div class="speed-opt" data-s="5" onclick="setSpeed(this)"><span>5 วินาที</span>
+                    <div class="speed-check"></div>
+                </div>
+                <div class="speed-opt" data-s="10" onclick="setSpeed(this)"><span>10 วินาที</span>
+                    <div class="speed-check"></div>
+                </div>
+                <div class="speed-opt active" data-s="15" onclick="setSpeed(this)"><span>15 วินาที</span>
+                    <div class="speed-check"></div>
+                </div>
+                <div class="speed-opt" data-s="20" onclick="setSpeed(this)"><span>20 วินาที</span>
+                    <div class="speed-check"></div>
+                </div>
+                <div class="speed-opt" data-s="30" onclick="setSpeed(this)"><span>30 วินาที</span>
+                    <div class="speed-check"></div>
+                </div>
+                <div class="speed-opt" data-s="60" onclick="setSpeed(this)"><span>60 วินาที</span>
+                    <div class="speed-check"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="main">
+        <div class="factory-col left">
+            <div class="col-title">โรงงานแก่งคอย</div>
+            <div class="col-body" id="body-left"></div>
+            <div class="col-footer">
+                <div class="page-dots" id="dots-left"></div>
+            </div>
+        </div>
+        <div class="factory-col right">
+            <div class="col-title">โรงงานทับกวาง</div>
+            <div class="col-body" id="body-right"></div>
+            <div class="col-footer">
+                <div class="page-dots" id="dots-right"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ticker">
+        <span class="ticker-text">พบข้อมูลผิดปกติ ติดต่อห้องชั่ง</span>
+    </div>
+
+    <script>
+        const dataLeft = [
+            { time: '09:31', plate: '(1) 70-3175', driver: 'นาย กระเพรา หมูกรอบ', cargo: 'ปูนก้อน', point: 'KK5', company: 'บริษัท น้ำตาลมิตรผล จำกัด (มหาชน)' },
+            { time: '10:35', plate: '(1) 70-2412', driver: 'นาย ไก่ โต้ง', cargo: 'ปูนบด', point: 'KK3', company: 'บริษัท น้ำตาลมิตรผล จำกัด (มหาชน)' },
+            { time: '10:35', plate: '(1) 70-2412', driver: 'นาย ไก่ โต้ง', cargo: 'ปูนบด', point: 'KK3', company: 'บริษัท น้ำตาลมิตรผล จำกัด (มหาชน)' },
+            { time: '10:35', plate: '(1) 70-2412', driver: 'นาย ไก่ โต้ง', cargo: 'ปูนบด', point: 'KK3', company: 'บริษัท น้ำตาลมิตรผล จำกัด (มหาชน)' },
+            { time: '10:35', plate: '(1) 70-2412', driver: 'นาย ไก่ โต้ง', cargo: 'ปูนบด', point: 'KK3', company: 'บริษัท น้ำตาลมิตรผล จำกัด (มหาชน)' },
+            { time: '10:35', plate: '(1) 70-2412', driver: 'นาย ไก่ โต้ง', cargo: 'ปูนบด', point: 'KK3', company: 'บริษัท น้ำตาลมิตรผล จำกัด (มหาชน)' },
+            { time: '10:35', plate: '(1) 70-2412', driver: 'นาย ไก่ โต้ง', cargo: 'ปูนบด', point: 'KK3', company: 'บริษัท น้ำตาลมิตรผล จำกัด (มหาชน)' },
+            { time: '10:35', plate: '(1) 70-2412', driver: 'นาย ไก่ โต้ง', cargo: 'ปูนบด', point: 'KK3', company: 'บริษัท น้ำตาลมิตรผล จำกัด (มหาชน)' },
+            { time: '10:35', plate: '(1) 70-2412', driver: 'นาย ไก่ โต้ง', cargo: 'ปูนบด', point: 'KK3', company: 'บริษัท น้ำตาลมิตรผล จำกัด (มหาชน)' },
+            { time: '10:35', plate: '(1) 70-2412', driver: 'นาย ไก่ โต้ง', cargo: 'ปูนบด', point: 'KK3', company: 'บริษัท น้ำตาลมิตรผล จำกัด (มหาชน)' },
+            { time: '10:35', plate: '(1) 70-2412', driver: 'นาย ไก่ โต้ง', cargo: 'ปูนบด', point: 'KK3', company: 'บริษัท น้ำตาลมิตรผล จำกัด (มหาชน)' },
+            { time: '10:35', plate: '(1) 70-2412', driver: 'นาย ไก่ โต้ง', cargo: 'ปูนบด', point: 'KK3', company: 'บริษัท น้ำตาลมิตรผล จำกัด (มหาชน)' },
+            { time: '10:35', plate: '(1) 70-2412', driver: 'นาย ไก่ โต้ง', cargo: 'ปูนบด', point: 'KK3', company: 'บริษัท น้ำตาลมิตรผล จำกัด (มหาชน)' },
+            { time: '10:35', plate: '(1) 70-2412', driver: 'นาย ไก่ โต้ง', cargo: 'ปูนบด', point: 'KK3', company: 'บริษัท น้ำตาลมิตรผล จำกัด (มหาชน)' },
+            { time: '10:35', plate: '(1) 70-2412', driver: 'นาย ไก่ โต้ง', cargo: 'ปูนบด', point: 'KK3', company: 'บริษัท น้ำตาลมิตรผล จำกัด (มหาชน)' },
+            { time: '10:35', plate: '(1) 70-2412', driver: 'นาย ไก่ โต้ง', cargo: 'ปูนบด', point: 'KK3', company: 'บริษัท น้ำตาลมิตรผล จำกัด (มหาชน)' },
+            { time: '10:35', plate: '(1) 70-2412', driver: 'นาย ไก่ โต้ง', cargo: 'ปูนบด', point: 'KK3', company: 'บริษัท น้ำตาลมิตรผล จำกัด (มหาชน)' },
+        ];
+
+        const dataRight = [
+            { time: '13:31', plate: '(1) 70-2462', driver: 'นาย พี พี', cargo: 'หินคลุก', point: 'ตักกอง', company: 'บริษัท น้ำตาลมิตรผล จำกัด (มหาชน)' },
+            { time: '13:45', plate: '(1) 70-8406', driver: 'นาย ดล ลี่', cargo: 'หินบด', point: 'TKCAL', company: 'บริษัท น้ำตาลมิตรผล จำกัด (มหาชน)' },
+            { time: '13:50', plate: '(1) 70-2846', driver: 'นาย เอ แอน', cargo: 'หินบด', point: 'TKCAL', company: 'บริษัท น้ำตาลมิตรผล จำกัด (มหาชน)' },
+            { time: '14:22', plate: '(1) 70-3905', driver: 'นาย บี เบิร์ด', cargo: 'หินบด', point: 'TKCAL', company: 'บริษัท น้ำตาลมิตรผล จำกัด (มหาชน)' },
+            { time: '15:55', plate: '(1) 70-2341', driver: 'นาย ปัง คุง', cargo: 'หินคลุก', point: 'ตักกอง', company: 'บริษัท น้ำตาลมิตรผล จำกัด (มหาชน)' },
+            { time: '16:10', plate: '(1) 70-1122', driver: 'นาย สม ชาย', cargo: 'หินบด', point: 'TKCAL', company: 'บริษัท น้ำตาลมิตรผล จำกัด (มหาชน)' },
+            { time: '16:30', plate: '(1) 70-9988', driver: 'นาย ดำ เนิน', cargo: 'ปูนขาว', point: 'TK1', company: 'บริษัท อ้อยและน้ำตาลไทย จำกัด' },
+            { time: '16:45', plate: '(1) 70-7755', driver: 'นาย แดง เรด', cargo: 'ปูนขาว', point: 'TK1', company: 'บริษัท อ้อยและน้ำตาลไทย จำกัด' },
+            { time: '17:00', plate: '(1) 70-3344', driver: 'นาย ขาว ไวท์', cargo: 'หินฝุ่น', point: 'ตักกอง', company: 'บริษัท อ้อยและน้ำตาลไทย จำกัด' },
+        ];
+
+        const PAGE_SIZE = 7;
+        let PAGE_MS = 15000;
+
+        function cardHTML(r) {
+            return `
+    <div class="truck-card">
+      <div class="tc-time">${r.time}</div>
+      <div class="tc-main">
+        <div class="tc-company">${r.company}</div>
+        <div class="tc-sub">
+          <span class="tc-plate">${r.plate}</span>
+          <span class="tc-driver">${r.driver}</span>
+        </div>
+      </div>
+      <div class="tc-tags">
+        <span class="tc-lbl">สินค้า</span><span class="tag-cargo">${r.cargo}</span>
+        <span class="tc-lbl">จุดรับ</span><span class="tag-point">${r.point}</span>
+      </div>
+    </div>`;
+        }
+
+        function makePaginator(data, bodyEl, dotsEl) {
+            const pages = [];
+            for (let i = 0; i < data.length; i += PAGE_SIZE)
+                pages.push(data.slice(i, i + PAGE_SIZE));
+
+            if (!pages.length) {
+                bodyEl.innerHTML = '<div class="empty">ยังไม่มีรายการ</div>';
+                return null;
+            }
+
+            let cur = 0, timer = null;
+
+            dotsEl.addEventListener('jump', e => {
+                cur = e.detail;
+                renderPage(true);
+                startTimer();
+            });
+
+            function renderDots() {
+                dotsEl.innerHTML = pages.map((_, i) =>
+                    `<span class="dot${i === cur ? ' active' : ''}"
+                onclick="this.dispatchEvent(new CustomEvent('jump',{bubbles:true,detail:${i}}))">${i + 1}</span>`
+                ).join('');
+            }
+
+            function renderPage(animate) {
+                const html = pages[cur].map(cardHTML).join('');
+                if (animate) {
+                    bodyEl.classList.add('fade-out');
+                    setTimeout(() => {
+                        bodyEl.innerHTML = html;
+                        bodyEl.classList.remove('fade-out');
+                        bodyEl.classList.add('fade-in');
+                        setTimeout(() => bodyEl.classList.remove('fade-in'), 300);
+                    }, 200);
+                } else {
+                    bodyEl.innerHTML = html;
+                }
+                renderDots();
+            }
+
+            function startTimer() {
+                if (timer) clearInterval(timer);
+                if (pages.length > 1)
+                    timer = setInterval(() => { cur = (cur + 1) % pages.length; renderPage(true); }, PAGE_MS);
+            }
+
+            renderPage(false);
+            startTimer();
+            return { restartTimer: startTimer };
+        }
+
+        const pLeft = makePaginator(dataLeft, document.getElementById('body-left'), document.getElementById('dots-left'));
+        const pRight = makePaginator(dataRight, document.getElementById('body-right'), document.getElementById('dots-right'));
+
+        /* Speed picker */
+        function toggleSpeedMenu() {
+            document.getElementById('speed-menu').classList.toggle('open');
+        }
+        document.addEventListener('click', e => {
+            const wrap = document.getElementById('speed-wrap');
+            if (!wrap.contains(e.target))
+                document.getElementById('speed-menu').classList.remove('open');
+        });
+        function setSpeed(el) {
+            const s = parseInt(el.dataset.s);
+            PAGE_MS = s * 1000;
+            document.querySelectorAll('.speed-opt').forEach(o => o.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById('speed-label').textContent = s + ' วิ';
+            document.getElementById('speed-menu').classList.remove('open');
+            if (pLeft) pLeft.restartTimer();
+            if (pRight) pRight.restartTimer();
+        }
+
+        /* Clock */
+        function tick() {
+            const n = new Date(), p = v => String(v).padStart(2, '0');
+            document.getElementById('clock').textContent =
+                `${p(n.getDate())}/${p(n.getMonth() + 1)}/${n.getFullYear()} ${p(n.getHours())}:${p(n.getMinutes())}:${p(n.getSeconds())}`;
+        }
+        tick(); setInterval(tick, 1000);
+    </script>
+</body>
+
+</html>

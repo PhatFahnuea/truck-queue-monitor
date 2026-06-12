@@ -1,0 +1,566 @@
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap');
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #080f0a;
+    --hh: 52px;
+    --th: 32px;
+    --hbg: #00361a;
+    --hline: #00c853;
+    --cl: #00c8d4;
+    --cr: #69d84f;
+    --tlb: #003d47;
+    --tlc: #00e5ff;
+    --trb: #1a3d1a;
+    --trc: #b9f6ca;
+    --amber: #ffb300;
+    --amber-bg: #3c3306;
+}
+
+html,
+body {
+    background: var(--bg);
+    color: #e0f0e8;
+    font-family: 'Sarabun', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ── TOPBAR ── */
+.topbar {
+    height: var(--hh);
+    background: var(--hbg);
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    gap: 14px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    box-shadow: 0 1px 0 var(--hline), 0 4px 20px rgba(0, 0, 0, .8);
+}
+
+.logo img{
+    height: 30px;
+}
+
+.title {
+    flex: 1;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.dt {
+    font-size: 14px;
+    font-weight: 600;
+    color: #a8f0c0;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+}
+
+/* ── SPEED PICKER ── */
+.speed-wrap {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.speed-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 7px;
+    padding: 5px 11px;
+    cursor: pointer;
+    color: #a8f0c0;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background .15s;
+}
+
+.speed-btn:hover {
+    background: rgba(255, 255, 255, .13);
+}
+
+.hbg {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5px;
+    width: 15px;
+    flex-shrink: 0;
+}
+
+.hbg span {
+    display: block;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+}
+
+.hbg span:nth-child(2) {
+    width: 65%;
+}
+
+.speed-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    background: #0d2218;
+    border: 1px solid rgba(0, 200, 83, .3);
+    border-radius: 10px;
+    overflow: hidden;
+    z-index: 200;
+    min-width: 140px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, .7);
+}
+
+.speed-menu.open {
+    display: block;
+}
+
+.speed-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #a8f0c0;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255, 255, 255, .06);
+    transition: background .1s;
+    gap: 12px;
+}
+
+.speed-opt:last-child {
+    border-bottom: none;
+}
+
+.speed-opt:hover {
+    background: rgba(0, 200, 83, .12);
+}
+
+.speed-opt.active {
+    color: #00e676;
+}
+
+.speed-check {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(0, 200, 83, .4);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.speed-opt.active .speed-check {
+    background: #00c853;
+    border-color: #00c853;
+}
+
+.speed-opt.active .speed-check::after {
+    content: '';
+    display: block;
+    width: 5px;
+    height: 8px;
+    border: 2px solid #071510;
+    border-top: none;
+    border-left: none;
+    transform: rotate(45deg) translate(-1px, -1px);
+}
+
+/* ── TICKER ── */
+.ticker {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--th);
+    background: var(--amber-bg);
+    border-top: 1px solid #3d2d00;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    z-index: 100;
+}
+
+.ticker-text {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--amber);
+    white-space: nowrap;
+    margin: 0 auto;
+}
+
+/* ── MAIN ── */
+.main {
+    position: fixed;
+    top: var(--hh);
+    bottom: var(--th);
+    left: 0;
+    right: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 10px;
+    gap: 10px;
+}
+
+/* ── FACTORY COL ── */
+.factory-col {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, .10);
+    background: rgba(0, 0, 0, .25);
+}
+
+.factory-col.left {
+    border-color: rgba(0, 200, 212, .35);
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, .4), 0 4px 24px rgba(0, 200, 212, .06);
+}
+
+.factory-col.right {
+    border-color: rgba(105, 216, 79, .35);
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, .4), 0 4px 24px rgba(105, 216, 79, .06);
+}
+
+.col-title {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 800;
+    padding: 10px 0;
+    flex-shrink: 0;
+    letter-spacing: .5px;
+}
+
+.factory-col.left .col-title {
+    color: var(--cl);
+}
+
+.factory-col.right .col-title {
+    color: var(--cr);
+}
+
+.col-body {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+    padding: 0 10px 4px;
+}
+
+/* ── FOOTER ── */
+.col-footer {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 0 8px;
+    min-height: 28px;
+}
+
+.page-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #2a4d36;
+    transition: all .35s ease;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0;
+    font-weight: 800;
+    color: transparent;
+    font-variant-numeric: tabular-nums;
+    overflow: hidden;
+}
+
+.dot.active {
+    width: 22px;
+    height: 22px;
+    border-radius: 11px;
+    background: #00c853;
+    color: #071510;
+    font-size: 11px;
+}
+
+/* ── TRUCK CARD ── */
+.truck-card {
+    background: #fff;
+    border-radius: 7px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+/* เวลา */
+.tc-time {
+    width: 44px;
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #5a8a6a;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ข้อมูลหลัก */
+.tc-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.tc-company {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a3a28;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tc-sub {
+    display: flex;
+    gap: 10px;
+}
+
+.tc-plate {
+    font-size: 12px;
+    font-weight: 800;
+    color: #555;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.tc-driver {
+    font-size: 12px;
+    color: #888;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ── TAGS — fixed layout ── */
+/*
+  สินค้า [badge]  จุดรับ [badge]
+  ล็อคด้วย fixed px ทุก column
+  สินค้า=34px  cargo=80px  จุดรับ=34px  point=56px
+*/
+.tc-tags {
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: 34px 80px 34px 56px;
+    align-items: center;
+    gap: 0 5px;
+}
+
+.tc-lbl {
+    font-size: 10px;
+    font-weight: 600;
+    color: #aaa;
+    white-space: nowrap;
+    text-align: right;
+}
+
+.tag-cargo,
+.tag-point {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .3px;
+    white-space: nowrap;
+    padding: 2px 0;
+    border-radius: 4px;
+    text-align: center;
+    width: 100%;
+}
+
+.factory-col.left .tag-cargo {
+    background: var(--tlb);
+    color: var(--tlc);
+}
+
+.factory-col.right .tag-cargo {
+    background: var(--trb);
+    color: var(--trc);
+}
+
+.factory-col.left .tag-point {
+    background: var(--tlb);
+    color: var(--tlc);
+}
+
+.factory-col.right .tag-point {
+    background: var(--trb);
+    color: var(--trc);
+}
+
+/* ── MISC ── */
+.empty {
+    color: #3a6045;
+    text-align: center;
+    padding: 24px;
+    font-size: 14px;
+}
+
+.col-body.fade-out {
+    opacity: 0;
+    transition: opacity .2s ease;
+}
+
+.col-body.fade-in {
+    opacity: 1;
+    transition: opacity .3s ease;
+}
+
+/* ── SPEED PICKER ── */
+.speed-wrap {
+    position: relative;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.speed-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 7px;
+    padding: 5px 11px;
+    cursor: pointer;
+    color: #a8f0c0;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.15s;
+    white-space: nowrap;
+}
+
+.speed-btn:hover {
+    background: rgba(255, 255, 255, 0.13);
+}
+
+.hbg {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5px;
+    width: 15px;
+    flex-shrink: 0;
+}
+
+.hbg span {
+    display: block;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transition: width 0.2s;
+}
+
+.hbg span:nth-child(2) {
+    width: 65%;
+}
+
+.speed-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    background: #0d2218;
+    border: 1px solid rgba(0, 200, 83, 0.3);
+    border-radius: 10px;
+    overflow: hidden;
+    z-index: 200;
+    min-width: 140px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
+}
+
+.speed-menu.open {
+    display: block;
+}
+
+.speed-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #a8f0c0;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    transition: background 0.1s;
+    gap: 12px;
+}
+
+.speed-opt:last-child {
+    border-bottom: none;
+}
+
+.speed-opt:hover {
+    background: rgba(0, 200, 83, 0.12);
+}
+
+.speed-opt.active {
+    color: #00e676;
+}
+
+.speed-check {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(0, 200, 83, 0.4);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.speed-opt.active .speed-check {
+    background: #00c853;
+    border-color: #00c853;
+}
+
+.speed-opt.active .speed-check::after {
+    content: '';
+    display: block;
+    width: 5px;
+    height: 8px;
+    border: 2px solid #071510;
+    border-top: none;
+    border-left: none;
+    transform: rotate(45deg) translate(-1px, -1px);
+}
