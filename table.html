@@ -9,7 +9,6 @@
 </head>
 
 <body>
-
     <header class="topbar">
         <div class="logo"><img src="img/logo.png" alt="CHEMEMAN"></div>
         <div class="title">คิวรอ เข้ารับ-ส่งสินค้า บริษัท เคมีแมน จำกัด (มหาชน)</div>
@@ -102,20 +101,42 @@
 
         function cardHTML(r) {
             return `
-    <div class="truck-card">
-      <div class="tc-time">${r.time}</div>
-      <div class="tc-main">
-        <div class="tc-company">${r.company}</div>
-        <div class="tc-sub">
-          <span class="tc-plate">${r.plate}</span>
-          <span class="tc-driver">${r.driver}</span>
-        </div>
-      </div>
-      <div class="tc-tags">
-        <span class="tc-lbl">สินค้า</span><span class="tag-cargo">${r.cargo}</span>
-        <span class="tc-lbl">จุดรับ</span><span class="tag-point">${r.point}</span>
-      </div>
-    </div>`;
+            <div class="truck-card">
+
+              <!-- Desktop -->
+              <div class="tc-desktop">
+                <div class="tc-time">${r.time}</div>
+                <div class="tc-main">
+                  <div class="tc-company">${r.company}</div>
+                  <div class="tc-sub">
+                    <span class="tc-plate">${r.plate}</span>
+                    <span class="tc-driver">${r.driver}</span>
+                  </div>
+                </div>
+                <div class="tc-tags">
+                  <span class="tc-lbl">สินค้า</span><span class="tag-cargo">${r.cargo}</span>
+                  <span class="tc-lbl">จุดรับ</span><span class="tag-point">${r.point}</span>
+                </div>
+              </div>
+
+            <div class="tc-mobile">
+                <div class="tc-row-top">
+                 <span class="tc-company">${r.company}</span>
+                </div>
+                <div class="tc-row-mid">
+                <div class="tc-time">${r.time}</div>
+                 <span class="tc-plate">${r.plate}</span>
+                <div class="tc-tags">
+                <span class="tc-lbl">สินค้า</span><span class="tag-cargo">${r.cargo}</span>
+                <span class="tc-lbl">จุดรับ</span><span class="tag-point">${r.point}</span>
+                </div>
+                </div>
+            <div class="tc-row-bot">
+                <span class="tc-driver">${r.driver}</span>
+            </div>
+              </div>
+
+            </div>`;
         }
 
         function makePaginator(data, bodyEl, dotsEl) {
@@ -173,7 +194,6 @@
         const pLeft = makePaginator(dataLeft, document.getElementById('body-left'), document.getElementById('dots-left'));
         const pRight = makePaginator(dataRight, document.getElementById('body-right'), document.getElementById('dots-right'));
 
-        /* Speed picker */
         function toggleSpeedMenu() {
             document.getElementById('speed-menu').classList.toggle('open');
         }
@@ -193,7 +213,6 @@
             if (pRight) pRight.restartTimer();
         }
 
-        /* Clock */
         function tick() {
             const n = new Date(), p = v => String(v).padStart(2, '0');
             document.getElementById('clock').textContent =

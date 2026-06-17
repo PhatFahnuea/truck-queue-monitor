@@ -49,7 +49,7 @@ body {
     box-shadow: 0 1px 0 var(--hline), 0 4px 20px rgba(0, 0, 0, .8);
 }
 
-.logo img{
+.logo img {
     height: 30px;
 }
 
@@ -318,13 +318,21 @@ body {
     background: #fff;
     border-radius: 7px;
     padding: 8px 12px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
     flex-shrink: 0;
 }
 
-/* เวลา */
+/* Desktop layout wrapper */
+.tc-desktop {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.tc-mobile {
+    display: none;
+}
+
 .tc-time {
     width: 44px;
     flex-shrink: 0;
@@ -334,7 +342,6 @@ body {
     font-variant-numeric: tabular-nums;
 }
 
-/* ข้อมูลหลัก */
 .tc-main {
     flex: 1;
     min-width: 0;
@@ -373,12 +380,6 @@ body {
     text-overflow: ellipsis;
 }
 
-/* ── TAGS — fixed layout ── */
-/*
-  สินค้า [badge]  จุดรับ [badge]
-  ล็อคด้วย fixed px ทุก column
-  สินค้า=34px  cargo=80px  จุดรับ=34px  point=56px
-*/
 .tc-tags {
     flex-shrink: 0;
     display: grid;
@@ -445,122 +446,109 @@ body {
     transition: opacity .3s ease;
 }
 
-/* ── SPEED PICKER ── */
-.speed-wrap {
-    position: relative;
-    margin-left: auto;
-    flex-shrink: 0;
-}
+/* ── RESPONSIVE MOBILE ── */
+@media (max-width: 768px) {
 
-.speed-btn {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 7px;
-    padding: 5px 11px;
-    cursor: pointer;
-    color: #a8f0c0;
-    font-family: 'Sarabun', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    transition: background 0.15s;
-    white-space: nowrap;
-}
+    html,
+    body {
+        overflow: auto !important;
+        height: auto !important;
+    }
 
-.speed-btn:hover {
-    background: rgba(255, 255, 255, 0.13);
-}
+    .title {
+        font-size: 13px;
+    }
 
-.hbg {
-    display: flex;
-    flex-direction: column;
-    gap: 3.5px;
-    width: 15px;
-    flex-shrink: 0;
-}
+    .dt {
+        display: none;
+    }
 
-.hbg span {
-    display: block;
-    height: 2px;
-    background: currentColor;
-    border-radius: 2px;
-    transition: width 0.2s;
-}
+    .main {
+        position: static !important;
+        grid-template-columns: 1fr;
+        height: auto !important;
+        margin-top: var(--hh);
+        margin-bottom: var(--th);
+        padding: 8px;
+        gap: 8px;
+    }
 
-.hbg span:nth-child(2) {
-    width: 65%;
-}
+    .factory-col {
+        min-height: unset;
+    }
 
-.speed-menu {
-    display: none;
-    position: absolute;
-    top: calc(100% + 6px);
-    right: 0;
-    background: #0d2218;
-    border: 1px solid rgba(0, 200, 83, 0.3);
-    border-radius: 10px;
-    overflow: hidden;
-    z-index: 200;
-    min-width: 140px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
-}
+    .col-body {
+        overflow: visible;
+    }
 
-.speed-menu.open {
-    display: block;
-}
+    .truck-card {
+        padding: 6px 10px;
+    }
 
-.speed-opt {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 16px;
-    font-family: 'Sarabun', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    color: #a8f0c0;
-    cursor: pointer;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    transition: background 0.1s;
-    gap: 12px;
-}
+    .tc-desktop {
+        display: none;
+    }
 
-.speed-opt:last-child {
-    border-bottom: none;
-}
+    .tc-mobile {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        width: 100%;
+    }
 
-.speed-opt:hover {
-    background: rgba(0, 200, 83, 0.12);
-}
+    .tc-row-top {
+        width: 100%;
+        overflow: hidden;
+    }
 
-.speed-opt.active {
-    color: #00e676;
-}
+    .tc-mobile .tc-company {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: #1a3a28;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
 
-.speed-check {
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    border: 1.5px solid rgba(0, 200, 83, 0.4);
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
+    .tc-row-mid {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        width: 100%;
+    }
 
-.speed-opt.active .speed-check {
-    background: #00c853;
-    border-color: #00c853;
-}
+    .tc-mobile .tc-time {
+        font-size: 11px;
+        font-weight: 700;
+        color: #5a8a6a;
+        flex-shrink: 0;
+        width: 36px;
+    }
 
-.speed-opt.active .speed-check::after {
-    content: '';
-    display: block;
-    width: 5px;
-    height: 8px;
-    border: 2px solid #071510;
-    border-top: none;
-    border-left: none;
-    transform: rotate(45deg) translate(-1px, -1px);
+    .tc-mobile .tc-plate {
+        font-size: 11px;
+        font-weight: 800;
+        color: #555;
+        flex-shrink: 0;
+    }
+
+    .tc-mobile .tc-tags {
+        margin-left: auto;
+        grid-template-columns: 28px 70px 28px 50px;
+        flex-shrink: 0;
+    }
+
+    .tc-row-bot {
+        width: 100%;
+    }
+
+    .tc-mobile .tc-driver {
+        font-size: 11px;
+        color: #888;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: block;
+    }
 }
